@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 44 1060 584" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="redArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c0392b"/>
+    </marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#1e8449"/>
+    </marker>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#21618c"/>
+    </marker>
+  </defs>
+
+  <text x="530" y="60" text-anchor="middle" font-size="13" fill="#555">VirtualBox lab on isolated host-only network 192.168.56.0/24 (NAT disconnected during attacks)</text>
+
+  <!-- Network boundary -->
+  <rect x="22" y="74" width="1016" height="546" rx="12" fill="#fbfbfb" stroke="#999" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="38" y="96" font-size="12" font-style="italic" fill="#777">Host-only segment 192.168.56.0/24</text>
+
+  <!-- Attacker: Kali -->
+  <rect x="48" y="300" width="188" height="120" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+  <text x="142" y="328" text-anchor="middle" font-size="15" font-weight="bold" fill="#922b21">Attacker</text>
+  <text x="142" y="348" text-anchor="middle" font-size="13" fill="#333">Kali Linux</text>
+  <text x="142" y="366" text-anchor="middle" font-size="12" fill="#666">192.168.56.102</text>
+  <text x="142" y="390" text-anchor="middle" font-size="11" fill="#555">nmap · Hydra</text>
+  <text x="142" y="406" text-anchor="middle" font-size="11" fill="#555">Atomic Red Team</text>
+
+  <!-- Windows victim -->
+  <rect x="360" y="118" width="250" height="132" rx="8" fill="#eaf2fb" stroke="#2471a3" stroke-width="2"/>
+  <text x="485" y="144" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f618d">Windows Victim</text>
+  <text x="485" y="163" text-anchor="middle" font-size="12" fill="#333">Windows Server 2022</text>
+  <text x="485" y="180" text-anchor="middle" font-size="12" fill="#666">192.168.56.108</text>
+  <line x1="378" y1="192" x2="592" y2="192" stroke="#bcd" stroke-width="1"/>
+  <text x="485" y="211" text-anchor="middle" font-size="12" fill="#444">Sysmon (process/file telemetry)</text>
+  <text x="485" y="231" text-anchor="middle" font-size="12" fill="#444">+ Wazuh agent</text>
+
+  <!-- Linux victim -->
+  <rect x="360" y="402" width="250" height="150" rx="8" fill="#eaf2fb" stroke="#2471a3" stroke-width="2"/>
+  <text x="485" y="428" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f618d">Linux Victim</text>
+  <text x="485" y="447" text-anchor="middle" font-size="12" fill="#333">Ubuntu Server</text>
+  <text x="485" y="464" text-anchor="middle" font-size="12" fill="#666">192.168.56.106</text>
+  <line x1="378" y1="476" x2="592" y2="476" stroke="#bcd" stroke-width="1"/>
+  <text x="485" y="495" text-anchor="middle" font-size="12" fill="#444">SSH · auditd</text>
+  <text x="485" y="513" text-anchor="middle" font-size="12" fill="#444">OpenCanary (deception)</text>
+  <text x="485" y="531" text-anchor="middle" font-size="12" fill="#444">+ Wazuh agent</text>
+
+  <!-- SOC server -->
+  <rect x="760" y="150" width="258" height="330" rx="8" fill="#eafaf1" stroke="#1e8449" stroke-width="2.5"/>
+  <text x="889" y="176" text-anchor="middle" font-size="15" font-weight="bold" fill="#196f3d">SOC Server</text>
+  <text x="889" y="194" text-anchor="middle" font-size="12" fill="#333">Ubuntu Server · 192.168.56.105</text>
+  <rect x="778" y="208" width="222" height="60" rx="5" fill="#ffffff" stroke="#7dcea0" stroke-width="1.2"/>
+  <text x="889" y="229" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d8348">Wazuh</text>
+  <text x="889" y="247" text-anchor="middle" font-size="11.5" fill="#444">Manager · Indexer</text>
+  <text x="889" y="262" text-anchor="middle" font-size="11.5" fill="#444">Dashboard (single pane)</text>
+  <rect x="778" y="276" width="222" height="40" rx="5" fill="#ffffff" stroke="#7dcea0" stroke-width="1.2"/>
+  <text x="889" y="301" text-anchor="middle" font-size="12" fill="#444">Suricata IDS (ET Open rules)</text>
+  <rect x="778" y="324" width="222" height="40" rx="5" fill="#fff6e6" stroke="#e0a106" stroke-width="1.2"/>
+  <text x="889" y="349" text-anchor="middle" font-size="12" fill="#7a5c00">Custom rules 100100 · 100200</text>
+  <rect x="778" y="372" width="222" height="36" rx="5" fill="#ffffff" stroke="#7dcea0" stroke-width="1.2"/>
+  <text x="889" y="395" text-anchor="middle" font-size="12" fill="#444">MITRE ATT&amp;CK mapping</text>
+  <rect x="778" y="416" width="222" height="48" rx="5" fill="#ffffff" stroke="#7dcea0" stroke-width="1.2"/>
+  <text x="889" y="437" text-anchor="middle" font-size="11.5" fill="#444">Active Response</text>
+  <text x="889" y="453" text-anchor="middle" font-size="11.5" fill="#444">(firewall-drop on 100100)</text>
+
+  <!-- Attack flows (red dashed) -->
+  <path d="M236,340 C300,250 330,210 358,192" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#redArrow)"/>
+  <text x="258" y="250" font-size="11" fill="#c0392b" font-weight="bold">scan T1046 ·</text>
+  <text x="258" y="265" font-size="11" fill="#c0392b" font-weight="bold">exec T1059</text>
+
+  <path d="M236,400 C300,450 330,470 358,476" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#redArrow)"/>
+  <text x="250" y="430" font-size="11" fill="#c0392b" font-weight="bold">scan T1046 ·</text>
+  <text x="250" y="445" font-size="11" fill="#c0392b" font-weight="bold">brute force T1110.001</text>
+
+  <!-- Telemetry flows (green solid) -->
+  <path d="M610,200 C690,205 700,215 758,230" fill="none" stroke="#1e8449" stroke-width="2.2" marker-end="url(#greenArrow)"/>
+  <text x="628" y="196" font-size="11" fill="#1e8449" font-weight="bold">Sysmon via agent</text>
+
+  <path d="M610,478 C690,470 700,440 758,408" fill="none" stroke="#1e8449" stroke-width="2.2" marker-end="url(#greenArrow)"/>
+  <text x="620" y="492" font-size="11" fill="#1e8449" font-weight="bold">auditd + OpenCanary via agent</text>
+
+  <!-- Suricata promiscuous sniff (blue dotted) -->
+  <path d="M485,300 C560,330 640,320 758,296" fill="none" stroke="#21618c" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#blueArrow)"/>
+  <text x="560" y="345" font-size="11" fill="#21618c" font-weight="bold">Suricata promiscuous sniff</text>
+  <text x="560" y="360" font-size="11" fill="#21618c" font-weight="bold">(eve.json &#8594; Wazuh)</text>
+
+  <!-- Analyst -->
+  <rect x="760" y="520" width="258" height="56" rx="8" fill="#f4f0fb" stroke="#7d3c98" stroke-width="2"/>
+  <text x="889" y="543" text-anchor="middle" font-size="13" font-weight="bold" fill="#6c3483">SOC Analyst</text>
+  <text x="889" y="562" text-anchor="middle" font-size="11.5" fill="#555">triage &#8594; pivot &#8594; investigate &#8594; respond</text>
+  <path d="M889,520 L889,482" fill="none" stroke="#7d3c98" stroke-width="2" marker-end="url(#blueArrow)"/>
+
+  <!-- Legend -->
+  <rect x="48" y="470" width="280" height="118" rx="6" fill="#ffffff" stroke="#bbb" stroke-width="1"/>
+  <text x="60" y="490" font-size="12" font-weight="bold" fill="#333">Legend</text>
+  <line x1="60" y1="506" x2="96" y2="506" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="8 5"/>
+  <text x="104" y="510" font-size="11.5" fill="#444">Attack traffic (attacker &#8594; victim)</text>
+  <line x1="60" y1="528" x2="96" y2="528" stroke="#1e8449" stroke-width="2.2"/>
+  <text x="104" y="532" font-size="11.5" fill="#444">Host telemetry (agent &#8594; Wazuh)</text>
+  <line x1="60" y1="550" x2="96" y2="550" stroke="#21618c" stroke-width="2" stroke-dasharray="3 4"/>
+  <text x="104" y="554" font-size="11.5" fill="#444">Network sniff / analyst access</text>
+  <text x="60" y="576" font-size="10.5" font-style="italic" fill="#777">All telemetry correlated and ATT&amp;CK-mapped in Wazuh</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3YTZjMzc4MC1hYTdkLTRiZWMtOTEyMC0zNTM5OWIyM2M1MjEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNbEn2my8BaC16fTxThOlh4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3ZmQ5OTliMi1lOTgyLTRkMmItYmZjYS1jODRlZDg1ZTczMDVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoeIu5dILe4lNvgRJk5Lg9kQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggPJgx4mJZlZUuGQ3g5uqUl59uWsP440dFJ+ld+XIemomkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaL3J31CteqCxDxVzW/tQm+YAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIZXGWKKqEt8Y8FV2EJwCm0QvtBWSyF9VM1GSl+6LTD2ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR+VZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjdhNmMzNzgwLWFhN2QtNGJlYy05MTIwLTM1Mzk5YjIzYzUyMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmM0NGQ3YWE3LTliYmEtNGZiYi1iNTAyLWMyOWMwY2YwMzJiNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA8mDHiYlmVlS4ZDeDm6pSXn25aw/jjR0Un6V35ch6aiaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggm9dthvZMyMYnQfn3SbAljpFOyJl0HiMKlKrPXqkUguKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg6yOt6WpJ2JeogrWkCFH5gAu8LdTTfrxJCdXzjhPYIT10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQK+8kbmeyH5dg5k0Q2bR8StF6DaUn+Y3UpoJC7J23vroflPXXS/HPH5nKsFCsOYq9RTOZqIYHRx+OwZAqBLKzSY=</c2pa:manifest></metadata></svg>

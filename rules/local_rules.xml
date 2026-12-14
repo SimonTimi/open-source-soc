@@ -1,0 +1,20 @@
+<!-- Custom Wazuh detection rules (/var/ossec/etc/rules/local_rules.xml) -->
+<group name="local,syslog,sshd,">
+  <!-- Escalates Wazuh built-in 40112 (brute force then success) to critical -->
+  <rule id="100100" level="14">
+    <if_sid>40112</if_sid>
+    <description>CUSTOM: SSH account compromise - brute force then successful login. Disable account, block source IP.</description>
+    <mitre><id>T1110.001</id></mitre>
+    <group>authentication_success,attack_success,</group>
+  </rule>
+</group>
+
+<group name="sysmon,windows,">
+  <!-- Surfaces PowerShell process creation (Sysmon EID 1), which defaults do not alert -->
+  <rule id="100200" level="10">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image">powershell.exe$</field>
+    <description>CUSTOM: PowerShell process execution - possible T1059.001</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+</group>

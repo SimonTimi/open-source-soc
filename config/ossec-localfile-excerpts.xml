@@ -1,0 +1,19 @@
+<!-- Log collection added to each Wazuh ossec.conf -->
+
+<!-- Suricata -> Wazuh (manager) -->
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/log/suricata/eve.json</location>
+</localfile>
+
+<!-- Sysmon -> Wazuh (Windows agent) -->
+<localfile>
+  <location>Microsoft-Windows-Sysmon/Operational</location>
+  <log_format>eventchannel</log_format>
+</localfile>
+
+<!-- OpenCanary -> Wazuh (Linux agent) -->
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/tmp/opencanary.log</location>
+</localfile>
